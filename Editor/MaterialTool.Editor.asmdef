@@ -1,0 +1,9 @@
+{
+    "name": "MaterialTool.Editor",
+    "rootNamespace": "MaterialTool.Editor",
+    "references": [ "MaterialTool.Runtime", "UniTask" ],
+    "includePlatforms": [ "Editor" ],
+    "excludePlatforms": [],
+    "allowUnsafeCode": false,
+    "autoReferenced": true
+}

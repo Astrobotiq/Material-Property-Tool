@@ -1,0 +1,13 @@
+{
+  "name": "com.astrobotiq.materialtool",
+  "version": "0.3.0",
+  "displayName": "Material Property Tweener",
+  "description": "Inspector-driven material property tweening system for technical artists. Supports composite tween groups, AnimationCurve easing, and UniTask async execution.",
+  "unity": "2021.3",
+  "dependencies": {
+    "com.cysharp.unitask": "2.3.3"
+  },
+  "author": {
+    "name": "Astrobotiq"
+  }
+}

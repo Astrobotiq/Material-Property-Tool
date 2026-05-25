@@ -1,0 +1,19 @@
+# IDEs and Editors
+.vs/
+.idea/
+*.user
+*.userprefs
+*.suo
+*.suo.meta
+*.sln
+*.csproj
+
+# OS generated files
+.DS_Store
+Thumbs.db
+
+# Unity package development artifacts
+/Logs/
+/Temp/
+/Library/
+/obj/

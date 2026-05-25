@@ -1,0 +1,9 @@
+{
+    "name": "MaterialTool.Runtime",
+    "rootNamespace": "MaterialTool.Runtime",
+    "references": [ "UniTask" ],
+    "includePlatforms": [],
+    "excludePlatforms": [],
+    "allowUnsafeCode": false,
+    "autoReferenced": true
+}
