@@ -1,15 +1,17 @@
 # Material Property Tweener for Unity
 
-A high-performance, designer-friendly material animation tool for Unity. It allows you to animate shader variables on individual objects directly from the inspector without breaking GPU draw-call batching.
+A high-performance, designer-friendly material animation tool for Unity. It allows you to animate shader variables on individual objects directly from the inspector without creating a material copy for each object.
 
 ---
 
 ## Why Use Material Property Tweener?
 
 In Unity, dynamically animating material properties at runtime is usually problematic:
-* **The `renderer.material` Way (Bad):** Modifying a property instantiates a cloned material copy unique to that GameObject. This **breaks GPU Instancing and SRP Batching**, resulting in higher draw calls and performance degradation. It also leads to memory leaks if material instances are not cleaned up.
+* **The `renderer.material` Way (Bad):** Modifying a property instantiates a cloned material copy unique to that GameObject. This adds memory overhead, stops those objects from sharing a GPU instancing batch, and leaks memory if material instances are not cleaned up.
 * **The `renderer.sharedMaterial` Way (Limited):** Modifying properties changes the material file globally, causing all objects using that material to change simultaneously (preventing individual animations).
-* **The Material Property Tweener Way (Optimal):** It writes property changes directly to the GPU's instanced buffer using **`MaterialPropertyBlock`**. All GameObjects share a single material template, allowing them to run separate animations concurrently while remaining inside a single instanced draw-call batch.
+* **The Material Property Tweener Way (Optimal):** It writes property changes through a **`MaterialPropertyBlock`**. All GameObjects share a single material asset, so there are no clones to manage, and each object can still run its own animation.
+
+> **Batching note:** According to the [Unity manual](https://docs.unity.com/en-us/engine/6000.0/manual/analysis/graphics-performance-profiling/in-urp/reduce-draw-calls-urp/srpbatcher/srpbatcher-incompatible), adding a `MaterialPropertyBlock` makes a renderer incompatible with the SRP Batcher. In URP, profile scenes that animate many objects with this tool to confirm the trade-off suits them.
 
 ---
 
